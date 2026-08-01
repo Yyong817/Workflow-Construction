@@ -1,0 +1,5 @@
+{
+  "id":"./","name":"yuyuos · 我的成长工作台","short_name":"yuyuos","description":"专属于 Yuyu 的任务、学习、创作、健康与复盘工作台。","lang":"zh-CN","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait-primary","background_color":"#fbf5f7","theme_color":"#f9edf3","categories":["productivity","education","health"],
+  "icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"assets/icon-192-maskable.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"assets/icon-512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+  "shortcuts":[{"name":"今日计划","url":"./index.html#today"},{"name":"灵感雷达","url":"./index.html#inspiration"},{"name":"每日复盘","url":"./index.html#review"}]
+}

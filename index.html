@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9edf3">
+  <meta name="description" content="yuyuos，专属于 Yuyu 的成长、学习、健康与创作工作台。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="yuyuos">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="pwa.css">
+  <title>yuyuos · 我的成长工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="yuyuos 首页">
+        <span class="brand-mark">y</span>
+        <span><strong>yuyuos</strong><small>我的成长操作系统</small></span>
+      </a>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="#top"><span>⌂</span><b>今日总览</b></a>
+        <a class="nav-item" href="#today"><span>✓</span><b>每日计划</b></a>
+        <a class="nav-item" href="#inspiration"><span>✦</span><b>灵感雷达</b></a>
+        <a class="nav-item" href="#learning"><span>▰</span><b>成长学院</b></a>
+        <a class="nav-item" href="#health"><span>♡</span><b>健康管理</b></a>
+        <a class="nav-item" href="#review"><span>↻</span><b>每日复盘</b></a>
+      </nav>
+
+      <div class="sidebar-companion">
+        <div class="companion-crop"><img src="assets/mascot-team.png" alt="yuyuos 陪伴角色"></div>
+        <p>慢慢来，今天也在<br>悄悄变厉害。</p>
+        <span id="streakSide">连续成长 1 天</span>
+      </div>
+      <button class="soft-btn settings-btn" id="openSettings">⚙ 偏好设置</button>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="greeting">上午好，Yuyu</p>
+          <h1>今天，也向喜欢的自己靠近一点</h1>
+        </div>
+        <div class="top-actions">
+          <button class="install-btn" id="installBtn" hidden>安装 App</button>
+          <button class="icon-btn" id="focusBtn" title="开启专注模式">◐</button>
+          <button class="date-pill" id="datePill"><span id="dateNum">01</span><span id="dateText">8月 · 星期六</span></button>
+          <button class="avatar" aria-label="个人中心">YU</button>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-label">DAILY MOMENT · 今日陪伴</span>
+          <h2 id="dailyTitle">先完成，再完美。</h2>
+          <p id="dailyQuote">把今天最重要的一件事做好，剩下的时间就会开始发光。</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#today">开始今日计划 <span>→</span></a>
+            <button class="ghost-btn" id="randomQuote">换一句</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark s1">✦</span><span class="spark s2">✿</span>
+          <div class="mascot-window"><img src="assets/mascot-team.png" alt=""></div>
+          <div class="speech">今天也一起加油吧！</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="今日数据">
+        <article class="stat-card pink"><div class="stat-icon">✓</div><div><strong id="taskStat">0/8</strong><span>今日任务</span></div><small id="taskRate">待开启</small></article>
+        <article class="stat-card blue"><div class="stat-icon">◷</div><div><strong id="focusMinutes">0</strong><span>专注分钟</span></div><small>目标 120</small></article>
+        <article class="stat-card yellow"><div class="stat-icon">⚡</div><div><strong id="energyValue">78</strong><span>今日能量</span></div><small>状态不错</small></article>
+        <article class="stat-card green"><div class="stat-icon">♨</div><div><strong id="streakValue">1</strong><span>连续成长</span></div><small>天</small></article>
+      </section>
+
+      <section class="section-block" id="today">
+        <div class="section-heading">
+          <div><span class="kicker">TODAY PLAN</span><h2>今日计划</h2><p>把宏大的目标，切成今天刚刚好的八小步。</p></div>
+          <button class="soft-btn" id="addTaskBtn">＋ 添加任务</button>
+        </div>
+        <div class="today-layout">
+          <article class="panel task-panel">
+            <div class="panel-tabs" id="taskFilters">
+              <button class="active" data-filter="all">全部</button><button data-filter="focus">重要</button><button data-filter="done">已完成</button>
+              <span class="task-counter" id="taskCounter">0 / 8 已完成</span>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </article>
+          <aside class="panel day-flow">
+            <div class="panel-title"><div><span class="kicker">MY RHYTHM</span><h3>今日节奏</h3></div><span class="mood">☁ 轻盈</span></div>
+            <div class="timeline" id="timeline"></div>
+            <button class="focus-launch" id="startFocus"><span>▶</span><div><b>开始 25 分钟专注</b><small>让小管家为你守住这段时间</small></div></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-block" id="inspiration">
+        <div class="section-heading compact">
+          <div><span class="kicker">INSPIRATION RADAR</span><h2>今日灵感雷达</h2><p>热点不是答案，是你表达观点的入口。</p></div>
+          <button class="soft-btn" id="refreshIdeas">↻ 换一批灵感</button>
+        </div>
+        <div class="idea-grid" id="ideaGrid"></div>
+      </section>
+
+      <section class="section-block" id="learning">
+        <div class="section-heading compact">
+          <div><span class="kicker">GROWTH ACADEMY</span><h2>六线成长计划</h2><p>所有重要目标都在这里向前推进，不再散落。</p></div>
+          <span class="week-tag">第 <b id="weekNo">1</b> 周</span>
+        </div>
+        <div class="growth-grid" id="growthGrid"></div>
+      </section>
+
+      <section class="section-block" id="health">
+        <div class="section-heading compact">
+          <div><span class="kicker">HEALTH BALANCE</span><h2>身体是长期主义的底座</h2><p>参考 Keep 的训练节奏与薄荷健康的饮食记录逻辑。</p></div>
+          <button class="soft-btn" id="waterBtn">＋ 喝水 250ml</button>
+        </div>
+        <div class="health-grid">
+          <article class="panel health-main">
+            <div class="health-ring" id="calorieRing"><div><strong id="calorieValue">1360</strong><span>剩余 kcal</span></div></div>
+            <div class="macro-list">
+              <div><span>碳水</span><b>86 / 180g</b><i style="--p:48%"></i></div>
+              <div><span>蛋白质</span><b>42 / 90g</b><i style="--p:47%"></i></div>
+              <div><span>脂肪</span><b>25 / 50g</b><i style="--p:50%"></i></div>
+            </div>
+          </article>
+          <article class="panel mini-health"><span class="health-emoji">🥗</span><div><small>今日饮食建议</small><h3>高蛋白轻食日</h3><p>早餐鸡蛋全麦；午餐杂粮鸡胸；晚餐蔬菜豆腐。</p></div></article>
+          <article class="panel mini-health"><span class="health-emoji">🧘</span><div><small>今日训练</small><h3>肩颈舒展 + 核心</h3><p>热身 5 分钟 · 核心 18 分钟 · 拉伸 7 分钟</p></div><a href="https://search.bilibili.com/all?keyword=Keep%20核心训练%20新手" target="_blank" rel="noreferrer">跟练 ↗</a></article>
+          <article class="panel water-card"><div class="water-top"><span>💧 饮水</span><b id="waterValue">750 / 1800 ml</b></div><div class="water-cups" id="waterCups"></div></article>
+        </div>
+      </section>
+
+      <section class="section-block review-section" id="review">
+        <div class="review-art"><img src="assets/mascot-stickers.png" alt="Chiikawa 风格陪伴贴纸"></div>
+        <div class="review-copy">
+          <span class="kicker">DAILY REVIEW</span><h2>睡前，和今天好好道别</h2>
+          <div class="review-fields">
+            <label>今天最值得开心的事<textarea id="winText" placeholder="哪怕是一件很小的事……"></textarea></label>
+            <label>明天最重要的一步<textarea id="tomorrowText" placeholder="只写一件也很好……"></textarea></label>
+          </div>
+          <div class="review-bottom"><div class="mood-picker" id="moodPicker"><span>今日心情</span><button data-mood="1">😣</button><button data-mood="2">😕</button><button data-mood="3">😌</button><button data-mood="4">😊</button><button data-mood="5">🥰</button></div><button class="primary-btn" id="saveReview">保存今日复盘</button></div>
+        </div>
+      </section>
+      <footer><span>yuyuos · made for your becoming</span><span>数据仅保存在当前设备</span></footer>
+    </main>
+
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a class="active" href="#top"><span>⌂</span><b>首页</b></a><a href="#today"><span>✓</span><b>计划</b></a><a href="#inspiration"><span>✦</span><b>灵感</b></a><a href="#health"><span>♡</span><b>健康</b></a><a href="#review"><span>↻</span><b>复盘</b></a>
+    </nav>
+  </div>
+
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="kicker">NEW TASK</span><h2>添加今天的一小步</h2><form id="taskForm"><label>任务内容<input id="taskTitleInput" maxlength="36" required placeholder="例如：完成毕业设计动线草图"></label><div class="form-row"><label>类别<select id="taskCategoryInput"><option value="创作">创作</option><option value="英语">英语</option><option value="毕业设计">毕业设计</option><option value="交互设计">交互设计</option><option value="健康">健康</option><option value="AI影视">AI影视</option></select></label><label>预计用时<input id="taskTimeInput" value="30 分钟" maxlength="12"></label></div><label class="check-label"><input type="checkbox" id="taskImportantInput"> 标记为今日重要</label><button class="primary-btn" type="submit">加入计划</button></form></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="install-sheet" id="installSheet" aria-hidden="true"><div class="install-sheet-card"><button class="modal-close" id="closeInstall">×</button><div class="install-logo">y</div><div><span class="kicker">INSTALL YUYUOS</span><h2>添加到手机主屏幕</h2></div><ol id="installSteps"><li>点击浏览器底部的“分享”按钮</li><li>选择“添加到主屏幕”</li><li>点击“添加”，以后就能像 App 一样打开</li></ol><button class="primary-btn" id="confirmInstall">立即安装</button></div></div>
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
